@@ -63,6 +63,17 @@ make tests
 make tests/pagila
 ```
 
+### Changing a GitHub Actions workflow
+
+The commit of every action used in `.github/workflows` is recorded in
+`.github/workflows/actions.lock`. After adding or changing a `uses:` line, update
+that file and commit it with your change:
+
+```bash
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ### Documentation
 
 User-facing documentation is published on
