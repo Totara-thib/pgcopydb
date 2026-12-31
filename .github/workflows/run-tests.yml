@@ -32,7 +32,7 @@ jobs:
           - 18
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           persist-credentials: false
           fetch-depth: 0 # all history for all branches and tags
@@ -77,7 +77,7 @@ jobs:
             | zstd -T0 -9 - -o images.tar.zst
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: docker-images-pg${{ matrix.PGVERSION }}
           path: images.tar.zst
@@ -92,7 +92,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           persist-credentials: false
 
@@ -191,7 +191,7 @@ jobs:
             PGVERSION: 16
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           persist-credentials: false
           fetch-depth: 0 # all history for all branches and tags
@@ -205,7 +205,7 @@ jobs:
             echo "PGVERSION=${{ matrix.PGVERSION }}" >> $GITHUB_ENV
 
       - name: Download pre-built Docker images
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: docker-images-pg${{ matrix.PGVERSION }}
 
@@ -235,9 +235,9 @@ jobs:
 
   style_checker:
     runs-on: ubuntu-latest
-    container: citus/stylechecker:no-py
+    container: citus/stylechecker:no-py@sha256:99538b8cd2eea643c5b9c98c4acb8669519a338c1090abe37983133bbab39525
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v5.1.0
       name: Checkout code
       with:
         persist-credentials: false
@@ -253,12 +253,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v5.1.0
         with:
           persist-credentials: false
 
       - name: Build docs
-        uses: ammaraskar/sphinx-action@master
+        uses: ammaraskar/sphinx-action@2.4.4
         with:
           docs-folder: "docs/"
 
