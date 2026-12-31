@@ -10,6 +10,9 @@ on:
         description: 'Release tag to bump (e.g. v0.18)'
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   bump-formula:
     if: "!contains(inputs.tag || github.ref_name, '-')"

@@ -12,6 +12,9 @@ on:
   # For a full PG16/17/18 matrix run, use the Nightly workflow instead.
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # ---------------------------------------------------------------------------
   # Phase 1: build base Docker images once per PostgreSQL version and cache
@@ -31,6 +34,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
+          persist-credentials: false
           fetch-depth: 0 # all history for all branches and tags
 
       - name: Set Version String From .git
@@ -89,6 +93,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Run banned.h check
         run: sh ./ci/banned.h.sh
@@ -187,6 +193,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
+          persist-credentials: false
           fetch-depth: 0 # all history for all branches and tags
 
       - name: Set Version String From .git
@@ -232,6 +239,8 @@ jobs:
     steps:
     - uses: actions/checkout@v5
       name: Checkout code
+      with:
+        persist-credentials: false
 
     - name: Set safe directory for git
       run: |
@@ -245,6 +254,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Build docs
         uses: ammaraskar/sphinx-action@master
